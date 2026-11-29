@@ -1,5 +1,9 @@
 # Fyyur
 
+**Live demo:** [https://fyyur-pvcv.onrender.com](https://fyyur-pvcv.onrender.com)
+
+Hosted on Render's free tier, so the first load after inactivity can take ~30-60 seconds to wake up.
+
 Fyyur is a small site where musical venues and artists find each other and list shows. You can post a venue or an artist, search the listings, open a detail page, and schedule a show by artist id and venue id.
 
 The project started as the Udacity Fyyur Flask and PostgreSQL assignment. The pages, forms, and Bootstrap layout are unchanged. Listings are stored in PostgreSQL through SQLAlchemy and Flask-Migrate.
@@ -103,7 +107,7 @@ After this change is on `master`:
 3. Review the Blueprint. It should list a free web service named `fyyur` and a free Postgres database named `fyyur-db`. You do not type `DATABASE_URL` or `SECRET_KEY`.
 4. Click **Deploy Blueprint**.
 
-When the web service is live, open its `onrender.com` address. A free web service sleeps after about 15 minutes without traffic, and the next visit can take about a minute to wake. A free database expires 30 days after it is created. Pushes to `master` deploy again on their own.
+When the web service is live, open its `onrender.com` address. The current live demo is [https://fyyur-pvcv.onrender.com](https://fyyur-pvcv.onrender.com). A free web service sleeps after about 15 minutes without traffic, and the next visit can take about a minute to wake. A free database expires 30 days after it is created. Pushes to `master` deploy again on their own.
 
 ## Project layout
 
