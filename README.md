@@ -2,9 +2,26 @@
 
 Fyyur is a small site where musical venues and artists find each other and list shows. You can post a venue or an artist, search the listings, open a detail page, and schedule a show by artist id and venue id.
 
-The project started as the Udacity Fyyur Flask and PostgreSQL assignment. This tree keeps that behavior: the same pages, forms, and Bootstrap layout, backed by PostgreSQL through SQLAlchemy and Flask-Migrate.
+The project started as the Udacity Fyyur Flask and PostgreSQL assignment. The pages, forms, and Bootstrap layout are unchanged. Listings are stored in PostgreSQL through SQLAlchemy and Flask-Migrate.
 
-![Fyyur home page](fyyur_1.png)
+## Features
+
+- Venues are grouped by city, state, and country.
+- Artists and venues each have a detail page. Shows on that page are split into upcoming and past by start time.
+- Search matches a name, city, or state. Matching is partial and case-insensitive.
+- Create a venue, an artist, or a show. A link can be left blank; if you fill one in, it must be a URL.
+- Edit a venue or an artist. The form is filled with the current values. Fields the edit page does not show, such as a venue's genres, stay as they are.
+- Delete a venue, artist, or show with `POST` or `DELETE` on `/venues/<id>/delete`, `/artists/<id>/delete`, or `/shows/delete/<venue_id>/<artist_id>`. Deleting a venue or artist also deletes that record's shows.
+
+## Screenshots
+
+Home:
+
+![Fyyur home page](docs/home.webp)
+
+Venues, grouped by city:
+
+![Venues grouped by city, state, and country](docs/venues.webp)
 
 ## Requirements
 
@@ -69,17 +86,7 @@ python app.py
 
 Open [http://localhost:5000](http://localhost:5000).
 
-`flask --app app run --debug` starts the same app. `flask seed` skips itself when the database already has venues.
-
-## What you can do
-
-- List venues grouped by city, state, and country, and open a venue.
-- List artists and open an artist.
-- Search venues or artists by name, city, or state. Matching is partial and case-insensitive.
-- Create a venue, an artist, or a show. Links are optional; when a link is filled in, it must be a URL.
-- Edit a venue or an artist. The edit form is filled with the current values. Fields that the edit page does not show (for example a venue's genres) are left unchanged.
-- Venue and artist pages split shows into upcoming and past, using the show start time.
-- Delete a venue, artist, or show with `POST` or `DELETE` on `/venues/<id>/delete`, `/artists/<id>/delete`, or `/shows/delete/<venue_id>/<artist_id>`. Deleting a venue or artist also deletes that record's shows.
+`flask --app app run --debug` starts the same app. `flask seed` does nothing when the database already has venues.
 
 ## Project layout
 
@@ -93,6 +100,7 @@ seed.py           Sample data
 migrations/       Alembic revisions
 templates/        Jinja pages, forms, and layouts
 static/           CSS, JavaScript, and images
+docs/             Screenshots used in this README
 ```
 
-Past and upcoming shows on a detail page use the `datetime` template filter (`full` or `medium`), which formats values with Babel.
+Show times on a detail page use the `datetime` template filter (`full` or `medium`), which formats values with Babel.
