@@ -10,3 +10,4 @@ python-dateutil==2.9.0.post0
 Babel==2.19.0
 psycopg2-binary==2.9.13
 python-dotenv==1.2.4
+gunicorn==23.0.0

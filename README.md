@@ -88,6 +88,23 @@ Open [http://localhost:5000](http://localhost:5000).
 
 `flask --app app run --debug` starts the same app. `flask seed` does nothing when the database already has venues.
 
+## Deploy to Render
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ThePurpleClub/Fyyur)
+
+`render.yaml` describes a free Python web service and a free Render Postgres database. Render generates `SECRET_KEY` and sets `DATABASE_URL` from that database. The app accepts both `postgres://` and `postgresql://` and connects with psycopg2. Gunicorn listens on `0.0.0.0:$PORT`.
+
+Each deploy runs `scripts/render-release.sh` after install: `flask db upgrade`, then `flask seed`. The seed loads sample venues, artists, and shows only when the database has no venues, so a redeploy does not duplicate them. Free web services cannot use a pre-deploy command, which is why this runs in the build.
+
+After this change is on `master`:
+
+1. Click the **Deploy to Render** button above, or open [https://render.com/deploy?repo=https://github.com/ThePurpleClub/Fyyur](https://render.com/deploy?repo=https://github.com/ThePurpleClub/Fyyur).
+2. Sign in to Render. If GitHub is not connected yet, allow Render to read `ThePurpleClub/Fyyur`.
+3. Review the Blueprint. It should list a free web service named `fyyur` and a free Postgres database named `fyyur-db`. You do not type `DATABASE_URL` or `SECRET_KEY`.
+4. Click **Deploy Blueprint**.
+
+When the web service is live, open its `onrender.com` address. A free web service sleeps after about 15 minutes without traffic, and the next visit can take about a minute to wake. A free database expires 30 days after it is created. Pushes to `master` deploy again on their own.
+
 ## Project layout
 
 ```
@@ -97,6 +114,8 @@ models.py         Venue, Artist, and Show
 forms.py          Create and edit forms
 routes.py         Page and form handlers
 seed.py           Sample data
+scripts/          Render release script (migrate, then seed if empty)
+render.yaml       Render Blueprint (free web service and Postgres)
 migrations/       Alembic revisions
 templates/        Jinja pages, forms, and layouts
 static/           CSS, JavaScript, and images

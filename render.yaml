@@ -1,0 +1,37 @@
+# Render Blueprint for a free web service and a free Postgres database.
+# Free web services cannot use preDeployCommand, so migrations and the
+# empty-database seed run at the end of the build. Both are safe to repeat:
+# flask db upgrade does nothing when the schema is current, and flask seed
+# does nothing when a venue already exists.
+
+databases:
+  - name: fyyur-db
+    plan: free
+    region: oregon
+    databaseName: fyyur
+    user: fyyur
+
+services:
+  - type: web
+    name: fyyur
+    runtime: python
+    plan: free
+    region: oregon
+    branch: master
+    buildCommand: pip install -r requirements.txt && ./scripts/render-release.sh
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 1 --timeout 120
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: FLASK_APP
+        value: app.py
+      - key: FLASK_DEBUG
+        value: "0"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fyyur-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
